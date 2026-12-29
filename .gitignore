@@ -1,0 +1,32 @@
+# Local desktop state and recovery copies
+QiDock.ini*
+*.ini
+*.ini.*
+*.bak
+*.tmp
+*.log
+*.dmp
+*.etl
+# Visual Studio and local build output
+build/
+.vs/
+out/
+x64/
+Debug/
+Release/
+*.exe
+*.obj
+*.dll
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.user
+# Local workspace files
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+代码检查/
+桌面方案/
+GitHub发布/
