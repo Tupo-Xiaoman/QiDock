@@ -1,62 +1,71 @@
-![QiDock · 把桌面留给自己的习惯。湖面、时钟与玻璃底栏的设计示意](docs/images/cover.png)
+![QiDock · 栖，雪山晚霞下的一排玻璃底栏](docs/images/cover.png)
 
 # QiDock · 栖
 
-我给自己的 Windows 桌面做了一排可以挪动的 Dock，又加了收纳盒、桌面卡片和灵动岛。这个项目最重要的一条设计约束很简单，**我亲手排过的图标，下次回来还在原处。**
+给 Windows 桌面加一排可以随手换位的 Dock、几个收纳盒和一座灵动岛。开始、搜索和快捷设置默认打开 Windows 自己的面板。
 
-**[读创作手记](docs/field-notes.md)**　·　[翻阅图文版 PDF](docs/QiDock.pdf)　·　[使用手册](docs/guide.md)　·　[从源码构建](#构建与运行)
+**[下载安装包 · Windows x64](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.msi)**　/　[免安装 ZIP](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.zip)　/　[全部版本](https://github.com/Tupo-Xiaoman/QiDock/releases)　/　[使用手册](docs/guide.md)
 
-## 桌面有两种用法
+## 第一次用
 
-![QiDock 桌面设计示意，左侧是时间、日历和两个收纳盒，中间留出壁纸，右侧是音乐、状态和专注卡片](docs/images/desktop.png)
+以 Windows 11 x64 为目标。两种下载任选一种，都不需要编译。
 
-| 在哪里操作 | QiDock 桌面（默认） | Windows 原生桌面 |
+| 下载 v1.0.0 | 怎么打开 |
+| --- | --- |
+| **[安装版 MSI](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.msi)** · 828 KiB | 双击安装，完成后在开始菜单搜索 **QiDock**。只装给当前用户，不会替你启动程序。 |
+| **[便携版 ZIP](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.zip)** · 约 655 KiB | 解压到自己可写的空文件夹，双击里面的 `QiDock.exe`。不要在压缩包内运行。 |
+
+程序和安装包暂未进行代码签名，Windows 可能提示“未知发布者”。请从[正式发布页](https://github.com/Tupo-Xiaoman/QiDock/releases/tag/v1.0.0)下载，可用 PowerShell 的 `Get-FileHash` 对照 [SHA-256 校验清单](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/SHA256SUMS.txt)。GitHub 自动生成的 `Source code` 是源码。
+
+两份包都没有预装桌面布局、文件列表或日志。空目录首次运行时，QiDock 根据本机的任务栏、显示器和桌面内容建立自己的配置。已有版本请先[备份和退出](docs/guide.md#安装升级与卸载)。
+
+> [!IMPORTANT]
+> **启动后，Windows 任务栏会暂时隐藏。** 右键底部 Dock，选择 **退出并恢复 Windows 任务栏** 即可退出。`Ctrl + Alt + B` 可临时显示系统任务栏。使用依赖系统图标或原生坐标的自动化工具时，可以[暂停 QiDock](docs/guide.md#computer-use-兼容模式)。
+
+## 我的桌面，怎么连文件夹也建不了了？
+
+“壁纸动了，然后新建了没反应。”这是开发到一半时的实测反馈。另一次，一个盒子明明写进了 1,250 条测试路径，重开只读到了 877 条。还有两次，整套桌面直接消失了。
+
+**[读创作手记](docs/field-notes.md)**　/　[下载图文 PDF](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock.pdf)　/　[在线翻阅 PDF](docs/QiDock.pdf)　/　[测试记录和测量方法](docs/testing.md)
+
+## 两种桌面，右键切换
+
+![演示桌面全景，左侧是时间、日历和收纳盒，右侧是音乐、系统状态与专注卡片](docs/images/desktop.png)
+
+| 操作 | QiDock 桌面（默认） | Windows 原生桌面 |
 | --- | --- | --- |
-| 卡片外 | 可以直接新建、就地改名，框选可跨过多个收纳盒 | Windows 资源管理器接管空白处和系统图标 |
-| 收纳盒 | 已收纳的入口只显示在盒子里 | 保留盒子，Windows 也会显示原来的桌面图标 |
-| Dock 与灵动岛 | 保留，开始与搜索默认打开系统面板 | 同样保留 |
+| 空白处 | 新建、就地改名、跨盒框选 | 资源管理器处理右键、框选和拖放 |
+| 图标 | 已收纳的入口只显示在盒子里 | 显示系统图标，也保留收纳盒，位置可能重叠 |
+| Dock、卡片与灵动岛 | 保留 | 保留 |
 
-右键 Dock 就能切换。两种模式共用同一个桌面目录，重命名和删除都会作用于实际文件。**切换前后，文件只有一份。**
+两种模式共用同一个桌面目录。把图标放进盒子只改变显示位置。**改名和删除会作用于实际文件。**
 
-## 让图标跟着手走
+## 底栏的每一个图标都能挪
 
-![底栏换位动图。把文件资源管理器从搜索旁拖到计算器右边，邻居依次让位，蓝色短线指示落点](docs/images/reorder.gif)
+![拖动文件夹图标到计算器右边，沿途图标让位，蓝色短线提示落点](docs/images/reorder.gif)
 
-按住图标左右拖动，松手保存。开始、搜索、正在运行的应用和右侧工具都能跨过分隔线移动。想挪得更准，右键选 **调整位置**。拖动中按 `Esc` 可以取消，松手后也能在同一次运行中撤销上次移动。
+按住图标左右拖动，松手保存。开始、搜索、临时打开的应用和右侧工具都可以跨过分隔线。中途按 `Esc` 取消，右键 **调整位置** 还能挪一格、移到两端或撤销。挪动一个临时应用不会把它固定下来。
 
-[查看静态落点图](docs/images/drag.png)　·　[底栏操作说明](docs/guide.md#底部-dock)
-
-## 为什么要自己做一个桌面
-
-有一版已经能弹出 Windows 的“新建”菜单。右键，移到“新建”，点“文件夹”……桌面却毫无反应。后来还有一次，五个窗口的缩略图全都在，鼠标一斜着移上去，整排预览就消失了。
-
-这些小动作，成了这套桌面的验收标准。[读完整故事，看看那一小段鼠标轨迹怎么改变了设计。](docs/field-notes.md)
+[查看静态演示](docs/images/drag.png)　/　[底栏操作说明](docs/guide.md#底部-dock)
 
 ## 构建与运行
 
-这是 Windows 原生 C++20 项目。仓库提供源码，不附带已编译的程序或个人桌面配置。准备好 Visual Studio 的“使用 C++ 的桌面开发”工具、MSVC x64 和 Windows SDK，在项目根目录打开 PowerShell。
+只想使用的话，下载上面的 MSI 或 ZIP 即可。修改源码需要 Visual Studio 的“使用 C++ 的桌面开发”工具、MSVC x64 和 Windows SDK。在干净的源码目录打开 PowerShell。
 
 ```powershell
 .\build.cmd
 .\QiDock.exe --test
 ```
 
-`--test` 只做简短自检。正式使用时再双击生成的 `QiDock.exe`。升级前先正常退出旧版本，另存 `QiDock.ini`，并确保程序所在目录可写。
+`--test` 做简短自检，不接管桌面。正式运行时双击 `QiDock.exe`。另见[回归测试与打包](docs/testing.md)和[安装包定义](packaging/QiDock.wxs)。
 
-> [!IMPORTANT]
-> 运行时 QiDock 会临时隐藏 Windows 任务栏，完整模式还会隐藏原生桌面图标。右键 Dock 选择 **退出并恢复 Windows 任务栏** 即可退出。`Ctrl + Alt + B` 可以临时调出原任务栏。桌面自动化工具依赖原生坐标或系统图标时，可先[暂停 QiDock](docs/guide.md#computer-use-兼容模式)。
-
-## 继续读代码
-
-| 问题 | 入口 |
+| 想了解 | 从这里看 |
 | --- | --- |
-| 玻璃层和鼠标区域如何配合 | [dock.cpp](src/dock.cpp) · [glass.cpp](src/glass.cpp) |
-| 怎样换位而不改动收纳盒 | [dock_order.h](src/dock_order.h) · [config.cpp](src/config.cpp) |
-| 新建、改名、框选怎样协作 | [desktop.cpp](src/desktop.cpp) · [surface.cpp](src/surface.cpp) · [widgets.cpp](src/widgets.cpp) |
-| 媒体出错时怎样保住桌面 | [media_bridge.h](src/media_bridge.h) · [sound.cpp](src/sound.cpp) · [taskbar.cpp](src/taskbar.cpp) |
-
-[回归测试与测量方法](docs/testing.md) · [测试源码](tests/) · [使用与恢复](docs/guide.md#恢复原样)
+| 玻璃层与五个窗口的预览 | [dock.cpp](src/dock.cpp) · [glass.cpp](src/glass.cpp) |
+| 拖动排序与配置保存 | [dock_order.h](src/dock_order.h) · [config.cpp](src/config.cpp) |
+| 新建、改名与跨盒框选 | [desktop.cpp](src/desktop.cpp) · [surface.cpp](src/surface.cpp) · [widgets.cpp](src/widgets.cpp) |
+| 音乐进程与任务栏恢复 | [media_bridge.h](src/media_bridge.h) · [sound.cpp](src/sound.cpp) · [taskbar.cpp](src/taskbar.cpp) |
 
 ---
 
-*配图为演示数据制作的界面插图，部分图标由项目绘制代码直接导出，湖景使用 AI 生成。图中的文件名、曲目和状态读数仅作演示。*
+*配图按交互逻辑重绘，图标取自项目绘制代码。桌面、曲目和读数为演示内容，雪山背景由 AI 生成。程序不会替换你的壁纸。*

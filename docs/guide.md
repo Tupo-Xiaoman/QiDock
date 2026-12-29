@@ -2,9 +2,17 @@
 
 [返回仓库首页](../README.md) · [阅读创作手记](field-notes.md)
 
-第一次使用请先按[构建说明](../README.md#构建与运行)生成程序。在可写目录中启动，已有用户应先备份自己的 `QiDock.ini`。
+## 安装、升级与卸载
 
-双击 `QiDock.exe` 启动。运行期间会暂时隐藏 Windows 任务栏，并按你的设置控制系统桌面图标的可见性。
+**[安装版 MSI](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.msi)** 适合日常使用。双击文件，确认安装，完成后打开开始菜单搜索 QiDock。程序装在当前用户的 `%LOCALAPPDATA%\QiDock`。安装过程不启动桌面，不创建桌面快捷方式，也不设置开机自启。
+
+**[便携版 ZIP](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/QiDock-1.0.0-windows-x64.zip)** 适合先试试。把 `QiDock.exe` 解压到自己可写的空文件夹，双击即可。两种包均面向 Windows x64，未做代码签名。Windows 可能提示未知发布者，请确认[发布来源](https://github.com/Tupo-Xiaoman/QiDock/releases/tag/v1.0.0)和[文件校验值](https://github.com/Tupo-Xiaoman/QiDock/releases/download/v1.0.0/SHA256SUMS.txt)。
+
+**首次运行** 会暂时隐藏系统任务栏和原生桌面图标。想恢复时，右键底部 Dock，点“退出并恢复 Windows 任务栏”。初次启动会根据当前电脑生成图标、分组与布局，和图例中的文件、壁纸无关。
+
+- **升级前**　先在 Dock 右键菜单中关闭已启用的开机自动启动，正常退出 QiDock。另存一份程序旁的 `QiDock.ini`。同目录升级会继续使用这里的配置。
+- **切换安装方式**　先退出旧版。需要沿用分组时，在新程序首次运行之前，将备份的 `QiDock.ini` 复制到新程序旁。若已有配置请先另存，不要覆盖唯一副本。不要迁移 `.recovery`。新版本启动并核对后，可按需要重新启用开机启动。
+- **卸载**　先取消开机自动启动，再退出并恢复 Windows 任务栏。安装版在 Windows 设置的“应用 → 安装的应用”中卸载 QiDock。安装程序只移除程序和安装入口，运行时生成的配置会留在原目录。便携版无需系统卸载。两种方式都请自行保留需要的配置备份。
 
 ## 切换桌面
 
